@@ -16,7 +16,7 @@ services:
       - ./certbot/conf:/etc/letsencrypt:ro
 
   blog:
-    image: ghcr.io/rikferreira/blog:sha-3abca19
+    image: ghcr.io/rikferreira/blog:sha-faae223
     # The image carries the rendered site behind its own nginx on :80, so new
     # content is a new tag here rather than a submodule bump. The blog repo
     # dropped Hugo for a Python generator of its own in November 2026.

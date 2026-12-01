@@ -27,7 +27,7 @@ services:
       - private
 
   watchtower:
-    image: containrrr/watchtower:latest
+    image: nickfedor/watchtower:latest
     # Opt-in only (--label-enable), so it touches only services that ask for it
     # (currently just blog) and leaves postgis, nginx and wsnet pinned.
     restart: unless-stopped

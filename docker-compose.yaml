@@ -16,14 +16,24 @@ services:
       - ./certbot/conf:/etc/letsencrypt:ro
 
   blog:
-    image: ghcr.io/rikferreira/blog:sha-c3d0494
-    # The image carries the rendered site behind its own nginx on :80, so new
-    # content is a new tag here rather than a submodule bump. The blog repo
-    # dropped Hugo for a Python generator of its own in November 2026.
+    image: ghcr.io/rikferreira/blog:latest
+    # Tracks :latest; watchtower below pulls new builds automatically once the
+    # blog CI publishes them. sha-<short> tags remain in GHCR for rollback.
     pull_policy: always
     restart: always
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
     networks:
       - private
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    # Opt-in only (--label-enable), so it touches only services that ask for it
+    # (currently just blog) and leaves postgis, nginx and wsnet pinned.
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --label-enable --cleanup --interval 300
 
   certbot:
     image: certbot/dns-cloudflare
